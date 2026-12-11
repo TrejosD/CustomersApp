@@ -1,8 +1,14 @@
+import 'dart:async';
+
+import 'package:clientes_app/config/local_notifications/local_notifications.dart';
 import 'package:clientes_app/infrastructure/datasources/notifications_db_datasource.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 
 class NotificationService {
+  StreamSubscription<RemoteMessage>? _onMessageSubcription;
+  final LocalNotifications localNotifications = LocalNotifications();
+  int pushId = 0;
   final FirebaseMessaging _messaging = FirebaseMessaging.instance;
   final NotificationsDbDatasource notificationDataSource =
       NotificationsDbDatasource();
@@ -12,12 +18,14 @@ class NotificationService {
     String deviceId,
     String platform,
   ) async {
+    //* este es un listener que se encarga de escuchar cuando se envia una notificacion al dispositivo
+    onForegroundMessage();
     NotificationSettings settings = await _messaging.requestPermission(
       alert: true,
       badge: true,
       sound: true,
     );
-
+    await localNotifications.requestLocalNotificationPermissions();
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
       if (kDebugMode) {
         print('Permiso otorgado por el usuario');
@@ -45,5 +53,23 @@ class NotificationService {
         }
       }
     }
+  }
+
+  void handleRemoteMessage(RemoteMessage message) async {
+    if (message.notification != null) {
+      localNotifications.showLocalNotification(
+        id: ++pushId,
+        title: message.notification!.title,
+        body: message.notification!.body,
+        data: message.data.toString(),
+      );
+    }
+  }
+
+  void onForegroundMessage() {
+    _onMessageSubcription?.cancel();
+    _onMessageSubcription = FirebaseMessaging.onMessage.listen(
+      handleRemoteMessage,
+    );
   }
 }

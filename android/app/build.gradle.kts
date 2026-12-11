@@ -11,10 +11,11 @@ plugins {
 
 android {
     namespace = "com.example.clientes_app"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -47,6 +48,9 @@ dependencies {
   // Import the Firebase BoM
   
   implementation(platform("com.google.firebase:firebase-bom:35.0.2"))
+  coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+  implementation("androidx.core:core-ktx:1.12.0")
+  implementation("androidx.appcompat:appcompat:1.6.1")
 
   // TODO: Add the dependencies for Firebase products you want to use
   // When using the BoM, don't specify versions in Firebase dependencies

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:formz/formz.dart';
 
 // Define input validation errors
@@ -18,9 +19,9 @@ class Name extends FormzInput<String, NameError> {
   String? get errorMessage {
     if (isValid || isPure) return null;
 
-    if (displayError == NameError.empty) return 'El campo es requerido';
+    if (displayError == NameError.empty) return 'requiredSpaceError'.tr();
     if (displayError == NameError.format) {
-      return 'No tiene formato requerido';
+      return 'formatNameError'.tr();
     }
 
     return null;

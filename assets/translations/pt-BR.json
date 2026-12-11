@@ -1,6 +1,8 @@
 
 {
     "login": "Iniciar sessão",
+    "welcomeLoginMessage":"Bem-vindo de volta! Sentimos sua falta.",
+    "welcomeRegisterMessage":"Um pequeno passo para começar",
     "email":"E-mail",
     "password":"Palavra-passe",
     "have.account":"Ainda não tem uma conta?",
@@ -17,6 +19,8 @@
     "clickToSetAppointment":"Toque para agendar um compromisso",
     "notAvailable":"Não disponível",
     "sentAppointmentRequest":"Enviar um pedido de marcação",
+    "selectService":"Por favor, selecione o serviço que você deseja solicitar..",
+    "serviceHint":"Escolha um serviço...",
     "mustSelectAService":"É necessário selecionar um serviço",
     "cancel":"Cancelar",
     "appointmentRequestSucceed":"Pedido de marcação bem-sucedido",
@@ -36,6 +40,10 @@
     "ensureCancelation":"Tem a certeza de que quer cancelar esta marcação?",
     "busCardServices":"Serviços: ",
     "languageTitle":"Linguagem",
+    "profile":"Perfil",
+    "policy":"Política de Privacidade",
+    "tellFriend":"Indique a um amigo",
+    "helpFeedback":"Ajuda e comentários",
     "daysLabelList":{
         "1":"2a",
         "2":"3a",
@@ -44,6 +52,19 @@
         "5":"6a",
         "6":"Sab",
         "7":"Dom"
-    }
+    },
+    "requiredSpaceError":"Este campo é obrigatório",
+    "formatNameError":"Formato inválido.",
+    "lengthPasswordError":"A senha deve ter pelo menos 6 caracteres.",
+    "numbersAndLettersError":"Sua senha deve conter letras, números e pelo menos uma letra maiúscula.",
+    "formatEmailError":"Formato de e-mail inválido.",
+    "confirmPasswordError":"As senhas não coincidem",
+    "waitingList01":"Preparando-se para a sua experiência...",
+    "waitingList02":"Organizando suas informações...",
+    "waitingList03":"Preparando suas ferramentas...",
+    "waitingList04":"Organizando seu espaço...",
+    "waitingList05":"Organizando suas informações...",
+    "waitingList06":"Começando a criar seu perfil...",
+    "waitingList07":"Já estamos quase prontos..."
 
 }

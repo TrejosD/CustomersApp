@@ -1,6 +1,8 @@
 
 {
     "login": "Ingresar",
+    "welcomeLoginMessage":"Bienvenido de nuevo, te hemos echado de menos",
+    "welcomeRegisterMessage":"Un pequeño paso para empezar",
     "email":"Correo electronico",
     "password":"Contraseña",
     "have.account":"¿No tienes una cuenta?",
@@ -17,6 +19,8 @@
     "clickToSetAppointment":"Toca para agendar",
     "notAvailable":"No disponible",
     "sentAppointmentRequest":"Solicitar Cita",
+    "selectService":"Por favor, selecciona el servicio que deseas solicitar.",
+    "serviceHint":"Elige un servicio...",
     "mustSelectAService":"Debes seleccionar un servicio",
     "cancel":"Cancelar",
     "appointmentRequestSucceed":"Cita agendada correctamente",
@@ -36,6 +40,10 @@
     "ensureCancelation":"¿Estás seguro de cancelar esta cita?",
     "busCardServices":"Servicios: ",
     "languageTitle":"Lenguaje",
+    "profile":"Perfil",
+    "policy":"Politica de Privacidad",
+    "tellFriend":"Recomiéndalo a un amigo",
+    "helpFeedback":"Ayuda y comentarios",
     "daysLabelList":{
         "1":"L",
         "2":"M",
@@ -44,6 +52,19 @@
         "5":"V",
         "6":"S",
         "7":"D"
-    }
+    },
+    "requiredSpaceError":"Este campo es obligatorio",
+    "formatNameError":"Formato no válido.",
+    "lengthPasswordError":"La contraseña debe tener una longitud mínima de 6 caracteres.",
+    "numbersAndLettersError":"Tu contraseña debe contener letras, números y al menos una letra mayúscula.",
+    "formatEmailError":"Formato de correo electrónico no válido.",
+    "confirmPasswordError":"Las contraseñas no coinciden",
+    "waitingList01":"Cómo prepararte para tu experiencia...",
+    "waitingList02":"Cómo organizar tu información...",
+    "waitingList03":"Preparar las herramientas...",
+    "waitingList04":"Organizando tu espacio...",
+    "waitingList05":"Organizando tu información...",
+    "waitingList06":"Iniciando tu perfil...",
+    "waitingList07":"Casi estamos listos..."
 
 }

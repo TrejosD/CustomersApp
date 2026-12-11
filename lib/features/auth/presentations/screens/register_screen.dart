@@ -39,6 +39,8 @@ class RegisterScreen extends StatelessWidget {
               Spacer(flex: 2),
             ],
           ),
+          const SizedBox(height: 12),
+          Center(child: Text('welcomeRegisterMessage'.tr())),
           Container(
             height: size.height - 280,
             width: double.infinity,
@@ -119,9 +121,14 @@ class _RegisterForm extends ConsumerWidget {
             child: CustomFilledButton(
               text: 'create'.tr(),
               buttonColor: Colors.black,
-              onPressed: loginForm.isPosting
-                  ? null
-                  : ref.read(loginFormProvider.notifier).onRegisterSubmit,
+              onPressed: () {
+                loginForm.isPosting
+                    ? null
+                    : ref.read(loginFormProvider.notifier).onRegisterSubmit();
+                if (loginForm.isValid) {
+                  context.go('/transition');
+                }
+              },
             ),
           ),
           Spacer(flex: 2),

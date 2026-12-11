@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:formz/formz.dart';
 
 // Define input validation errors
@@ -19,10 +20,10 @@ class ConfirmedPassword extends FormzInput<String, ConfirmedPasswordError> {
     if (isValid || isPure) return null;
 
     if (displayError == ConfirmedPasswordError.equality) {
-      return 'Cotraseñas no coinciden';
+      return 'confirmPasswordError'.tr();
     }
     if (displayError == ConfirmedPasswordError.required) {
-      return 'Campo requerido';
+      return 'requiredSpaceError'.tr();
     }
 
     return null;

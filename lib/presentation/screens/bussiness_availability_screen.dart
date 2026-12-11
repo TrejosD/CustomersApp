@@ -39,6 +39,7 @@ class _BussinessAvailabilityScreenState
   @override
   Widget build(BuildContext context) {
     final bussinessState = ref.watch(bussinessProvider(widget.bussID));
+    final colorSchema = Theme.of(context).colorScheme;
     final userId = ref.watch(userIdProvider);
     final screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
@@ -54,9 +55,9 @@ class _BussinessAvailabilityScreenState
               final List<Availability> listAvas = snapshot.data!;
               return Padding(
                 padding: const EdgeInsets.all(2),
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  physics: PageScrollPhysics(),
+
+                child: PageView.builder(
+                  controller: PageController(viewportFraction: 0.90),
                   itemCount: listAvas.length,
                   itemBuilder: (context, index) {
                     final ava = listAvas[index];
@@ -67,48 +68,52 @@ class _BussinessAvailabilityScreenState
                       child: Column(
                         children: [
                           Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ListTile(
-                              leading: IconButton(
-                                onPressed: () => context.pop(),
-                                icon: Icon(
-                                  Icons.arrow_back_ios,
-                                  color: Colors.white,
-                                ),
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Colors.black,
+                                borderRadius: BorderRadius.circular(12),
                               ),
-                              tileColor: const Color.fromARGB(255, 71, 77, 74),
-                              title: Text(
-                                bussinessState.buss!.name,
-                                style: TextStyle(
-                                  fontSize: 19,
-                                  color: Colors.white,
-                                ),
-                              ),
-
-                              subtitle: Row(
-                                children: [
-                                  Text(
-                                    'date'.tr(),
-                                    style: TextStyle(color: Colors.white),
+                              child: ListTile(
+                                leading: IconButton(
+                                  onPressed: () => context.pop(),
+                                  icon: Icon(
+                                    Icons.arrow_back_ios,
+                                    color: Colors.white,
                                   ),
-                                  Text(
-                                    HumanFormats.dateHumanFormat(
+                                ),
+                                title: Text(
+                                  bussinessState.buss?.name ?? 'Business Name',
+                                  style: TextStyle(
+                                    fontSize: 19,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                subtitle: Row(
+                                  children: [
+                                    Text(
+                                      'date'.tr(),
+                                      style: TextStyle(color: Colors.white),
+                                    ),
+                                    Text(
+                                      HumanFormats.dateHumanFormat(
+                                        ava.dayDate.toString(),
+                                        context,
+                                      ),
+                                      style: TextStyle(color: Colors.white),
+                                    ),
+                                  ],
+                                ),
+                                trailing: CircleAvatar(
+                                  radius: 30,
+                                  backgroundColor: colorSchema.primaryContainer,
+                                  child: Text(
+                                    HumanFormats.getTextDay(
                                       ava.dayDate.toString(),
                                       context,
                                     ),
-                                    style: TextStyle(color: Colors.white),
+                                    style: TextStyle(fontSize: 18),
                                   ),
-                                ],
-                              ),
-                              trailing: CircleAvatar(
-                                radius: 30,
-                                backgroundColor: Colors.white,
-                                child: Text(
-                                  HumanFormats.getTextDay(
-                                    ava.dayDate.toString(),
-                                    context,
-                                  ),
-                                  style: TextStyle(fontSize: 18),
                                 ),
                               ),
                             ),

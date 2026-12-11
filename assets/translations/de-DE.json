@@ -1,6 +1,8 @@
 
 {
     "login": "Anmelden",
+    "welcomeLoginMessage":"Willkommen zurück, wir haben dich vermisst",
+    "welcomeRegisterMessage":"Nur ein paar kurze Hinweise für den Einstieg",
     "email":"E-Mail",
     "password":"Passwort",
     "have.account":"Sie haben noch kein Konto?",
@@ -17,6 +19,8 @@
     "clickToSetAppointment":"Tippen Sie hier, um einen Termin festzulegen",
     "notAvailable":"Nicht verfügbar",
     "sentAppointmentRequest":"Terminanfrage gesendet",
+    "selectService":"Bitte wählen Sie die Dienstleistung aus, die Sie anfragen möchten.",
+    "serviceHint":"Wählen Sie einen Dienst aus...",
     "mustSelectAService":"Es muss ein Dienst ausgewählt werden",
     "cancel":"Abbrechen",
     "appointmentRequestSucceed":"Terminanfrage erfolgreich",
@@ -36,6 +40,10 @@
     "ensureCancelation":"Sind Sie sicher, dass Sie diesen Termin absagen möchten?",
     "busCardServices":"Dienstleistungen: ",
     "languageTitle":"Sprache",
+    "profile":"Profil",
+    "policy":"Datenschutzerklärung",
+    "tellFriend":"Einem Freund weiterempfehlen",
+    "helpFeedback":"Hilfe und Feedback",
     "daysLabelList":{
         "1":"Mo",
         "2":"Di",
@@ -44,6 +52,19 @@
         "5":"Fr",
         "6":"Sa",
         "7":"So"
-    }
+    },
+    "requiredSpaceError":"Dieses Feld ist ein Pflichtfeld",
+    "formatNameError":"Ungültiges Format.",
+    "lengthPasswordError":"Das Passwort muss mindestens 6 Zeichen lang sein.",
+    "numbersAndLettersError":"Ihr Passwort muss Buchstaben, Zahlen und mindestens einen Großbuchstaben enthalten.",
+    "formatEmailError":"Ungültiges E-Mail-Format.",
+    "confirmPasswordError":"Die Passwörter stimmen nicht überein",
+    "waitingList01":"Vorbereitung auf Ihr Erlebnis...",
+    "waitingList02":"So organisieren Sie Ihre Informationen...",
+    "waitingList03":"Die Werkzeuge vorbereiten...",
+    "waitingList04":"So richten Sie Ihren Raum ein...",
+    "waitingList05":"So organisieren Sie Ihre Informationen...",
+    "waitingList06":"Erstellen Ihres Profils...",
+    "waitingList07":"Wir sind fast fertig..."
 
 }

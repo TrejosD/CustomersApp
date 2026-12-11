@@ -1,10 +1,13 @@
 import 'package:clientes_app/config/router/app_router.dart';
 import 'package:clientes_app/config/tools/human_formats.dart';
+import 'package:clientes_app/domain/entities/cancelation.dart';
 import 'package:clientes_app/features/shared/infrastructure/services/key_value_storage_service_impl.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -49,6 +52,8 @@ class MyApp extends ConsumerWidget {
       locale: context.locale,
       routerConfig: appRouter,
       debugShowCheckedModeBanner: false,
+      builder: (context, child) =>
+          HandleNotificationsInteractions(appRouter: appRouter, child: child!),
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -65,8 +70,90 @@ class MyApp extends ConsumerWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.grey),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.lightBlueAccent),
       ),
     );
+  }
+}
+
+//*este stateFullWidget, nos permite interactuar con las notificaciones
+class HandleNotificationsInteractions extends StatefulWidget {
+  final Widget child;
+  final GoRouter appRouter;
+  const HandleNotificationsInteractions({
+    super.key,
+    required this.appRouter,
+    required this.child,
+  });
+
+  @override
+  State<HandleNotificationsInteractions> createState() =>
+      _HandleNotificationsInteractions();
+}
+
+class _HandleNotificationsInteractions
+    extends State<HandleNotificationsInteractions> {
+  // In this example, suppose that all messages contain a data field with the key 'type'.
+  Future setupInteractedMessage() async {
+    // Get any messages which caused the application to open from
+    // a terminated state.
+    RemoteMessage? initialMessage = await FirebaseMessaging.instance
+        .getInitialMessage();
+
+    // If the message also contains a data property with a "type" of "chat",
+    // navigate to a chat screen
+    if (initialMessage != null) {
+      _handleMessage(initialMessage);
+    }
+
+    // Also handle any interaction when the app is in the background using a
+    // Stream listener
+    FirebaseMessaging.onMessageOpenedApp.listen(_handleMessage);
+  }
+
+  void _handleMessage(RemoteMessage message) {
+    WidgetsFlutterBinding.ensureInitialized();
+    if (message.data['type'] == 'cancelation') {
+      widget.appRouter.go(
+        '/cancelation',
+        extra: Cancelation(
+          busName: message.data['busName'],
+          info: message.data['info'],
+          service: message.data['service'],
+          time: message.data['time'],
+        ),
+      );
+      // context.pushReplacement(
+      //   '/cancelation',
+      //   extra: Cancelation(
+      //     busName: message.data['busName'],
+      //     info: message.data['info'],
+      //     service: message.data['service'],
+      //     time: message.data['time'],
+      //   ),
+      // );
+    }
+    //* aca llamo al metodo handleRemoteMessage
+    //todo aca si puedo hacer la navegacion con GO_Router
+    //* voy a necesitar un State, para guardar los datos de la navegacion,  ** intentar, enviar un Objeto en arguments.
+
+    //ejemplo de como se identifica una notificacion de un nuevo mensaje de chat. Como whatsapp o cualquier chat
+    // if (message.data['type'] == 'chat') {
+    //   Navigator.pushNamed(context, '/chat', arguments: ChatArguments(message));
+    // }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Run code required to handle interacted messages in an async function
+    // as initState() must not be async
+    setupInteractedMessage();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return widget.child;
   }
 }

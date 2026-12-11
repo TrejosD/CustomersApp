@@ -1,6 +1,8 @@
 
 {
     "login": "ログイン",
+    "welcomeLoginMessage":"おかえりなさい。会えなくて寂しかったよ",
+    "welcomeRegisterMessage":"まずは小さな一歩から",
     "email":"電子メール",
     "password":"パスワード",
     "have.account":"アカウントをお持ちではありませんか？",
@@ -17,6 +19,8 @@
     "clickToSetAppointment":"タップして予約を設定する",
     "notAvailable":"利用不可",
     "sentAppointmentRequest":"予定のリクエストを送信しました",
+    "selectService":"ご希望のサービスをお選びください。",
+    "serviceHint":"サービスを選択してください...",
     "mustSelectAService":"サービスを選択する必要があります",
     "cancel":"キャンセル",
     "appointmentRequestSucceed":"予約リクエストの受付完了",
@@ -36,6 +40,10 @@
     "ensureCancelation":"本当にこの予約をキャンセルしてもよろしいですか？",
     "busCardServices":"サービス: ",
     "languageTitle":"言語",
+    "profile":"プロフィール",
+    "policy":"プライバシーポリシー",
+    "tellFriend":"友達に教える",
+    "helpFeedback":"ヘルプとフィードバック",
     "daysLabelList":{
         "1":"月",
         "2":"火",
@@ -44,5 +52,18 @@
         "5":"金",
         "6":"土",
         "7":"日"
-    }
+    },
+    "requiredSpaceError":"この欄は必須です",
+    "formatNameError":"形式が不正です。",
+    "lengthPasswordError":"パスワードは6文字以上である必要があります。",
+    "numbersAndLettersError":"パスワードには、英字、数字、および大文字を少なくとも1つ含める必要があります。",
+    "formatEmailError":"メールアドレスの形式が正しくありません。",
+    "confirmPasswordError":"パスワードが一致しません。",
+    "waitingList01":"体験に向けた準備...",
+    "waitingList02":"情報の整理...",
+    "waitingList03":"道具の準備...",
+    "waitingList04":"作業スペースの整え方...",
+    "waitingList05":"情報の整理...",
+    "waitingList06":"プロフィールを作成する...",
+    "waitingList07":"もうすぐ準備が整います..."
 }

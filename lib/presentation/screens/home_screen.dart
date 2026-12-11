@@ -1,4 +1,5 @@
 import 'package:clientes_app/domain/entities/bussiness_entity.dart';
+import 'package:clientes_app/features/auth/presentations/providers/index.dart';
 import 'package:clientes_app/features/deviceInfo/device_data.dart';
 import 'package:clientes_app/features/notifications/notification_service.dart';
 import 'package:clientes_app/features/shared/infrastructure/services/key_value_storage_service_impl.dart';
@@ -14,7 +15,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:restart_app/restart_app.dart';
 
-//todo CAMBIAR EL TEXTO DE LOS ERRORES VALIDACION DE FORMULARIOS
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -30,6 +30,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   void initState() {
     super.initState();
     controller.addListener(clearBussinessSearch);
+    submitBussinessSearch(term);
+    ref.invalidate(currentUserAppointmentProvider);
+    ref.invalidate(userIdProvider);
   }
 
   @override
@@ -90,6 +93,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       {'value': 'zh', 'label': '简体中文'},
     ];
     final savedLocale = prefs.getString('locale');
+
     String? getLocaleLabel(savedLocale) {
       if (savedLocale != '' && savedLocale != null) {
         final match = localeList.firstWhere(
@@ -110,6 +114,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       }
     }
 
+    final colorSchema = Theme.of(context).colorScheme;
+    final TextStyle style = TextStyle(fontWeight: FontWeight.bold);
+
     final border = OutlineInputBorder(
       borderSide: const BorderSide(color: Colors.transparent),
       borderRadius: BorderRadius.circular(8),
@@ -118,6 +125,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     const borderRadius = Radius.circular(15);
 
     return Scaffold(
+      backgroundColor: Colors.blueGrey.shade100,
       appBar: AppBar(
         leading: Builder(
           builder: (context) {
@@ -200,9 +208,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ],
               ),
             ),
-            Divider(),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 20),
               child: Column(
                 children: [
                   SideOptionTile(
@@ -216,9 +223,55 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     onSelected: (locale) async => onLanguajeSelected(locale),
                   ),
                   SizedBox(height: 60),
-                  IconButton.filledTonal(
-                    onPressed: () => context.go('/policy'),
-                    icon: Text('Politica de Privacidad'),
+                  GestureDetector(
+                    onTap: () => context.go('/profile'),
+                    child: ListTile(
+                      leading: Icon(Icons.person, color: colorSchema.primary),
+                      title: Text('Profile'.tr(), style: style),
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  GestureDetector(
+                    onTap: () => context.go('/policy'),
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.privacy_tip,
+                        color: colorSchema.primary,
+                      ),
+                      title: Text('Politica de Privacidad'.tr(), style: style),
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  GestureDetector(
+                    onTap: () => ref.read(authProvider.notifier).logOut(),
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.logout_sharp,
+                        color: colorSchema.primary,
+                      ),
+                      title: Text('Log Out'.tr(), style: style),
+                    ),
+                  ),
+                  SizedBox(height: 110),
+                  Divider(),
+                  SizedBox(height: 10),
+                  GestureDetector(
+                    onTap: () {},
+                    child: ListTile(
+                      leading: Icon(Icons.share, color: colorSchema.primary),
+                      title: Text('Tell a Friend'.tr(), style: style),
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  GestureDetector(
+                    onTap: () {},
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.logout_sharp,
+                        color: colorSchema.primary,
+                      ),
+                      title: Text('Help and FeedBack'.tr(), style: style),
+                    ),
                   ),
                 ],
               ),
@@ -231,8 +284,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           appointmentList.when(
             skipLoadingOnReload: true,
             data: (data) {
+              if (data.isEmpty) {
+                return SizedBox();
+              }
               return SizedBox(
-                height: 86,
+                height: 110,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: data.length,
@@ -273,7 +329,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             data: (data) {
               return Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
+                  horizontal: 10,
                   vertical: 8,
                 ),
                 child: ListView.builder(

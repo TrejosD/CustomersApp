@@ -1,6 +1,8 @@
 
 {
     "login": "Login",
+    "welcomeLoginMessage":"Welcome back you`ve been missed",
+    "welcomeRegisterMessage":"Just a few quick things to get started",
     "email":"Email",
     "password":"Password",
     "have.account":"Don't have account?",
@@ -17,6 +19,8 @@
     "clickToSetAppointment":"Tap to set Appointment",
     "notAvailable":"Not Available",
     "sentAppointmentRequest":"Sent appointment request",
+    "selectService":"Please, select the service you would like to request.",
+    "serviceHint":"Choose a service...",
     "mustSelectAService":"Must select a service",
     "cancel":"Cancel",
     "appointmentRequestSucceed":"Successful Appointment Request",
@@ -36,6 +40,10 @@
     "ensureCancelation":"Are you sure, you want to cancel this appointment?",
     "busCardServices":"Services: ",
     "languageTitle":"Language",
+    "profile":"Profile",
+    "policy":"Privacy Policy",
+    "tellFriend":"Tell a Friend",
+    "helpFeedback":"Help and Feedback",
     "daysLabelList":{
         "1":"M",
         "2":"T",
@@ -44,5 +52,18 @@
         "5":"F",
         "6":"S",
         "7":"S"
-    }
+    },
+    "requiredSpaceError":"This field is required",
+    "formatNameError":"Invalid format.",
+    "lengthPasswordError":"The password must be at least 6 characters long.",
+    "numbersAndLettersError":"Your password must contain letters, numbers, and at least one uppercase letter.",
+    "formatEmailError":"Invalid email format.",
+    "confirmPasswordError":"Passwords do not match",
+    "waitingList01":"Preparing for Your Experience...",
+    "waitingList02":"Organizing Your Information...",
+    "waitingList06":"Starting Your Profile...",
+    "waitingList03":"Getting Your Tools Ready...",
+    "waitingList07":"We're almost ready...",
+    "waitingList04":"Setting Up Your Space...",
+    "waitingList05":"Organizing Your Information..."
 }

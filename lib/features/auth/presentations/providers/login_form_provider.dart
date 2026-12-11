@@ -1,39 +1,50 @@
+import 'package:clientes_app/config/router/app_router.dart';
 import 'package:clientes_app/features/auth/presentations/providers/auth_provider.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:formz/formz.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shared/infrastructure/inputs/index.dart';
 
 final loginFormProvider =
-    StateNotifierProvider.autoDispose<LoginFormNotifier, LoginFormState>((ref) {
-  final userLoginNRegisterCallBack = ref.watch(authProvider.notifier);
-  final loginUserCallBack = userLoginNRegisterCallBack.loginUser;
-  final registerUserCallBack = userLoginNRegisterCallBack.registerUser;
+    StateNotifierProvider<LoginFormNotifier, LoginFormState>((ref) {
+      final appRouter = ref.watch(appRouterProvider);
+      final userLoginNRegisterCallBack = ref.watch(authProvider.notifier);
+      final loginUserCallBack = userLoginNRegisterCallBack.loginUser;
+      final registerUserCallBack = userLoginNRegisterCallBack.registerUser;
 
-  return LoginFormNotifier(
-      loginUserCallBack: loginUserCallBack,
-      registerUserCallBack: registerUserCallBack);
-});
+      return LoginFormNotifier(
+        loginUserCallBack: loginUserCallBack,
+        registerUserCallBack: registerUserCallBack,
+        appRouter: appRouter,
+      );
+    });
 
 class LoginFormNotifier extends StateNotifier<LoginFormState> {
   final Function(String, String) loginUserCallBack;
   final Function(String, String, String) registerUserCallBack;
-  LoginFormNotifier(
-      {required this.loginUserCallBack, required this.registerUserCallBack})
-      : super(LoginFormState());
+  final GoRouter appRouter;
+  LoginFormNotifier({
+    required this.loginUserCallBack,
+    required this.registerUserCallBack,
+    required this.appRouter,
+  }) : super(LoginFormState());
 
-//* metodos para el login
+  //* metodos para el login
   void onEmailChange(String value) {
     final newEmail = Email.dirty(value);
     state = state.copyWith(
-        email: newEmail, isValid: Formz.validate([newEmail, state.password]));
+      email: newEmail,
+      isValid: Formz.validate([newEmail, state.password]),
+    );
   }
 
   void onPasswordChange(String value) {
     final newPassword = Password.dirty(value);
     state = state.copyWith(
-        password: newPassword,
-        isValid: Formz.validate([newPassword, state.email]));
+      password: newPassword,
+      isValid: Formz.validate([newPassword, state.email]),
+    );
   }
 
   void onFormSubmit() async {
@@ -47,10 +58,11 @@ class LoginFormNotifier extends StateNotifier<LoginFormState> {
     final email = Email.dirty(state.email.value);
     final password = Password.dirty(state.password.value);
     state = state.copyWith(
-        isFormPosted: true,
-        email: email,
-        password: password,
-        isValid: Formz.validate([email, password]));
+      isFormPosted: true,
+      email: email,
+      password: password,
+      isValid: Formz.validate([email, password]),
+    );
   }
 
   //* metodos para el register
@@ -58,39 +70,52 @@ class LoginFormNotifier extends StateNotifier<LoginFormState> {
   void onNameRegisterChange(String value) {
     final newName = Name.dirty(value);
     state = state.copyWith(
-        name: newName,
-        isValid: Formz.validate([newName, state.password, state.email]));
+      name: newName,
+      isValid: Formz.validate([newName, state.password, state.email]),
+    );
   }
 
   void onEmailRegisterChange(String value) {
     final newEmail = Email.dirty(value);
     state = state.copyWith(
-        email: newEmail,
-        isValid: Formz.validate([newEmail, state.password, state.name]));
+      email: newEmail,
+      isValid: Formz.validate([newEmail, state.password, state.name]),
+    );
   }
 
   void onPasswordRegisterChange(String value) {
     final newPassword = Password.dirty(value);
     state = state.copyWith(
-        password: newPassword,
-        isValid: Formz.validate([newPassword, state.email, state.name]));
+      password: newPassword,
+      isValid: Formz.validate([newPassword, state.email, state.name]),
+    );
   }
 
   void onPasswordConfirmed(String value) {
     final newPassword = ConfirmedPassword.dirty(value);
     state = state.copyWith(
-        confirmedPassword: newPassword,
-        isValid: Formz.validate(
-            [newPassword, state.password, state.email, state.name]));
+      confirmedPassword: newPassword,
+      isValid: Formz.validate([
+        newPassword,
+        state.password,
+        state.email,
+        state.name,
+      ]),
+    );
   }
 
   void _reviewPasswords() {
     final password = Password.dirty(state.password.value);
-    final confirmedPassword =
-        ConfirmedPassword.dirty(state.confirmedPassword.value);
+    final confirmedPassword = ConfirmedPassword.dirty(
+      state.confirmedPassword.value,
+    );
     if (password.value != confirmedPassword.value) {
-      Formz.validate(
-          [state.password, state.confirmedPassword, state.email, state.name]);
+      Formz.validate([
+        state.password,
+        state.confirmedPassword,
+        state.email,
+        state.name,
+      ]);
     } else {
       state = state.copyWith(isPasswordMatched: true);
     }
@@ -99,25 +124,32 @@ class LoginFormNotifier extends StateNotifier<LoginFormState> {
   void _onPasswordDissMatched() {
     final notMatched = ConfirmedPassword.dirty('-1');
     state = state.copyWith(
-        confirmedPassword: notMatched,
-        isFormPosted: true,
-        isValid: Formz.validate(
-            [notMatched, state.password, state.email, state.name]));
+      confirmedPassword: notMatched,
+      isFormPosted: true,
+      isValid: Formz.validate([
+        notMatched,
+        state.password,
+        state.email,
+        state.name,
+      ]),
+    );
   }
 
   void _touchEveryRegisterField() {
     final name = Name.dirty(state.name.value);
     final email = Email.dirty(state.email.value);
     final password = Password.dirty(state.password.value);
-    final confirmedPassword =
-        ConfirmedPassword.dirty(state.confirmedPassword.value);
+    final confirmedPassword = ConfirmedPassword.dirty(
+      state.confirmedPassword.value,
+    );
     state = state.copyWith(
-        isFormPosted: true,
-        email: email,
-        name: name,
-        password: password,
-        confirmedPassword: confirmedPassword,
-        isValid: Formz.validate([email, name, password, confirmedPassword]));
+      isFormPosted: true,
+      email: email,
+      name: name,
+      password: password,
+      confirmedPassword: confirmedPassword,
+      isValid: Formz.validate([email, name, password, confirmedPassword]),
+    );
   }
 
   void onRegisterSubmit() async {
@@ -125,8 +157,14 @@ class LoginFormNotifier extends StateNotifier<LoginFormState> {
     state = state.copyWith(isPosting: true);
     if (state.isPasswordMatched) {
       _touchEveryRegisterField();
+      if (state.isValid) {
+        appRouter.go('/transition');
+      }
       await registerUserCallBack(
-          state.name.value, state.email.value, state.password.value);
+        state.name.value,
+        state.email.value,
+        state.password.value,
+      );
       state = state.copyWith(isPosting: false);
     }
     await Future.delayed(Duration(milliseconds: 280));
@@ -164,14 +202,14 @@ class LoginFormState {
     Email? email,
     Password? password,
     ConfirmedPassword? confirmedPassword,
-  }) =>
-      LoginFormState(
-          isPosting: isPosting ?? this.isPosting,
-          isFormPosted: isFormPosted ?? this.isFormPosted,
-          isValid: isValid ?? this.isValid,
-          isPasswordMatched: isPasswordMatched ?? this.isPasswordMatched,
-          name: name ?? this.name,
-          email: email ?? this.email,
-          password: password ?? this.password,
-          confirmedPassword: confirmedPassword ?? this.confirmedPassword);
+  }) => LoginFormState(
+    isPosting: isPosting ?? this.isPosting,
+    isFormPosted: isFormPosted ?? this.isFormPosted,
+    isValid: isValid ?? this.isValid,
+    isPasswordMatched: isPasswordMatched ?? this.isPasswordMatched,
+    name: name ?? this.name,
+    email: email ?? this.email,
+    password: password ?? this.password,
+    confirmedPassword: confirmedPassword ?? this.confirmedPassword,
+  );
 }

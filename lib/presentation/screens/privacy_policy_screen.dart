@@ -10,7 +10,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => context.pushReplacement('/'),
-          icon: Icon(Icons.arrow_back),
+          icon: Icon(Icons.arrow_back_ios),
         ),
         title: Text('Privacy Policy'),
       ),
@@ -20,7 +20,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           children: [
             Text('Last updated: 10/12/2026'),
             Text(
-              '[Nombre de tu App o Empresa] ("we," "us," or "our") operates the [Nombre de la App] mobile application (hereinafter referred to as the "Application"). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Application.',
+              'Glass.Frog we operates the Preto mobile application (hereinafter referred to as the "Application"). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Application.',
             ),
             // titulo
             Divider(),
@@ -144,7 +144,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'Right to Deletion: You have the right to request the deletion of your account and all associated data at any time. You can do this directly from the Application`s settings menu or by sending an email to [Tu Correo de Soporte]. Once requested, your information will be permanently erased from our cloud databases.',
+                    'Right to Deletion: You have the right to request the deletion of your account and all associated data at any time. You can do this directly from the Application`s settings menu or by sending an email to solicitudes.preto@gmail.com. Once requested, your information will be permanently erased from our cloud databases.',
                   ),
                 ),
               ],
@@ -169,7 +169,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
               children: [
                 Icon(Icons.circle, size: 10),
                 SizedBox(width: 6),
-                Expanded(child: Text('Email: [Tu Correo de Soporte]')),
+                Expanded(child: Text('Email: solicitudes.preto@gmail.com')),
               ],
             ),
           ],

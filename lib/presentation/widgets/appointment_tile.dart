@@ -9,23 +9,16 @@ class AppointmentTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      title: Row(
+    return Container(
+      decoration: BoxDecoration(),
+      padding: EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+      child: Column(
         children: [
-          Column(
-            children: [
-              Text(
-                HumanFormats.timeHumanFormat(sloth.startTime.toString()),
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 8),
-              Text(
-                HumanFormats.timeHumanFormat(sloth.endTime.toString()),
-                style: TextStyle(fontSize: 15),
-              ),
-            ],
+          Text(
+            HumanFormats.timeHumanFormat(sloth.startTime.toString()),
+            style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
           ),
-          Spacer(),
+          SizedBox(height: 4),
           Container(
             constraints: BoxConstraints(maxHeight: 110, maxWidth: 238),
             decoration: BoxDecoration(
@@ -42,11 +35,9 @@ class AppointmentTile extends StatelessWidget {
               style: TextStyle(fontSize: 18),
             ),
           ),
-          SizedBox(width: 12),
-          Spacer(),
+          Divider(),
         ],
       ),
-      subtitle: Divider(),
     );
   }
 }

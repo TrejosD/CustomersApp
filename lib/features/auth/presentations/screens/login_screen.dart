@@ -18,15 +18,19 @@ class LoginScreen extends StatelessWidget {
       child: Scaffold(
         body: ListView(
           children: [
-            Spacer(),
-            Icon(
-              Icons.production_quantity_limits_rounded,
-              color: Colors.white,
-              size: 100,
-            ),
-            Spacer(),
+            SizedBox(height: 30),
             Container(
-              height: size.height - 260,
+              padding: EdgeInsets.all(20),
+              width: 260,
+              height: 260,
+              alignment: Alignment.center,
+              child: Image.asset(
+                './assets/img/busConect_icon.png',
+                fit: BoxFit.contain,
+              ),
+            ),
+            Container(
+              height: size.height - 340,
               width: double.infinity,
               decoration: BoxDecoration(
                 color: scaffoldBackGround,
@@ -64,7 +68,9 @@ class _LoginForm extends ConsumerWidget {
         children: [
           const SizedBox(height: 50),
           Text('login'.tr(), style: textStyles.titleLarge),
-          SizedBox(height: 50),
+          const SizedBox(height: 12),
+          Text('welcomeLoginMessage'.tr()),
+          const SizedBox(height: 50),
           CustomTextFormField(
             label: 'email'.tr(),
             keyboardType: TextInputType.emailAddress,
@@ -90,6 +96,7 @@ class _LoginForm extends ConsumerWidget {
             width: double.infinity,
             height: 56,
             child: CustomFilledButton(
+              isPosting: loginForm.isPosting,
               text: 'login'.tr(),
               buttonColor: Colors.black87,
               onPressed: loginForm.isPosting
@@ -97,7 +104,7 @@ class _LoginForm extends ConsumerWidget {
                   : ref.read(loginFormProvider.notifier).onFormSubmit,
             ),
           ),
-          const Spacer(flex: 2),
+          const SizedBox(height: 50),
           Row(
             children: [
               Expanded(child: Text('have.account'.tr())),
@@ -109,7 +116,6 @@ class _LoginForm extends ConsumerWidget {
               ),
             ],
           ),
-          const Spacer(flex: 1),
         ],
       ),
     );

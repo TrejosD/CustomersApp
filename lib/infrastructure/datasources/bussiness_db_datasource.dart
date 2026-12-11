@@ -7,9 +7,10 @@ import 'package:dio/dio.dart';
 // import '../../config/constants/environment.dart';
 
 class BussinessDBDataSource extends BussinessDataSource {
-  final dio = Dio(BaseOptions(
-      baseUrl: 'https://appointmentservice-kl4u.onrender.com/citas'));
-// este metodo, retorna todos los negicios guardados en DB
+  final dio = Dio(
+    BaseOptions(baseUrl: 'https://appointmentservice-kl4u.onrender.com/citas'),
+  );
+  // este metodo, retorna todos los negicios guardados en DB
   @override
   Future<List<Bussiness>> getAllBussiness() async {
     try {

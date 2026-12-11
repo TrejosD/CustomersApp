@@ -1,0 +1,10 @@
+export 'package:clientes_app/domain/entities/appointment_entity.dart';
+export 'package:clientes_app/domain/entities/availability_entity.dart';
+export 'package:clientes_app/domain/entities/bussiness_entity.dart';
+export 'package:clientes_app/domain/entities/cancelation.dart';
+export 'package:clientes_app/domain/entities/contact_info.dart';
+export 'package:clientes_app/domain/entities/positions.dart';
+export 'package:clientes_app/domain/entities/product.dart';
+export 'package:clientes_app/domain/entities/profile_entity.dart';
+export 'package:clientes_app/domain/entities/schedule.dart';
+export 'package:clientes_app/domain/entities/space_time_entity.dart';

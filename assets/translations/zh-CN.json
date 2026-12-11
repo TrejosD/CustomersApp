@@ -1,6 +1,8 @@
 
 {
     "login": "登录",
+    "welcomeLoginMessage":"欢迎回来，我们一直很想你",
+    "welcomeRegisterMessage":"迈出第一步",
     "email":"电子邮件",
     "password":"密码",
     "have.account":"还没有账号吗？",
@@ -17,6 +19,8 @@
     "clickToSetAppointment":"点击设置预约",
     "notAvailable":"暂无",
     "sentAppointmentRequest":"已发送预约请求",
+    "selectService":"请选择您希望申请的服务。",
+    "serviceHint":"选择一项服务...",
     "mustSelectAService":"必须选择一项服务",
     "cancel":"取消",
     "appointmentRequestSucceed":"预约请求成功",
@@ -36,6 +40,10 @@
     "ensureCancelation":"您确定要取消这次预约吗？",
     "busCardServices":"服务: ",
     "languageTitle":"语言",
+    "profile":"个人简介",
+    "policy":"隐私政策",
+    "tellFriend":"告诉朋友",
+    "helpFeedback":"帮助与反馈",
     "daysLabelList":{
         "1":"一",
         "2":"二",
@@ -44,5 +52,18 @@
         "5":"五",
         "6":"六",
         "7":"日"
-    }
+    },
+    "requiredSpaceError":"此字段为必填项",
+    "formatNameError":"格式不正确。",
+    "lengthPasswordError":"密码长度必须至少为 6 个字符。",
+    "numbersAndLettersError":"您的密码必须包含字母、数字以及至少一个大写字母。",
+    "formatEmailError":"电子邮件格式不正确。",
+    "confirmPasswordError":"密码不匹配",
+    "waitingList01":"为您的体验做准备...",
+    "waitingList02":"整理您的信息...",
+    "waitingList03":"准备工具...",
+    "waitingList04":"布置您的空间...",
+    "waitingList05":"整理您的信息...",
+    "waitingList06":"创建个人资料...",
+    "waitingList07":"我们差不多准备好了..."
 }

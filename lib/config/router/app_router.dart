@@ -1,12 +1,12 @@
 import 'package:clientes_app/config/router/app_router_notifier.dart';
+import 'package:clientes_app/domain/entities/cancelation.dart';
 import 'package:clientes_app/features/auth/presentations/providers/auth_provider.dart';
-import 'package:clientes_app/presentation/screens/bussiness_availability_screen.dart';
-import 'package:clientes_app/presentation/screens/home_screen.dart';
-import 'package:clientes_app/presentation/screens/privacy_policy_screen.dart';
+import 'package:clientes_app/presentation/screens/waiting_db_process_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentations/screens/index.dart';
+import '../../presentation/screens/index.dart';
 
 final appRouterProvider = Provider((ref) {
   final goRouterNotifier = ref.read(goRouterNotifierProvider);
@@ -19,11 +19,23 @@ final appRouterProvider = Provider((ref) {
         path: '/splash',
         builder: (context, state) => const CheckAuthStatusScreen(),
       ),
+      GoRoute(
+        path: '/transition',
+        builder: (context, state) => const WaitingDbProcessScreen(),
+      ),
       //* Auth Routes
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
         path: '/register',
         builder: (context, state) => const RegisterScreen(),
+      ),
+      //* Appointment Canceled Informatiom Routes
+      GoRoute(
+        path: '/cancelation',
+        builder: (context, state) {
+          final args = state.extra as Cancelation;
+          return AppoinmentCanceledScreen(arguments: args);
+        },
       ),
       //* Bussiness Routes
       GoRoute(path: '/', builder: (context, state) => HomeScreen()),
@@ -31,7 +43,7 @@ final appRouterProvider = Provider((ref) {
         path: '/policy',
         builder: (context, state) => PrivacyPolicyScreen(),
       ),
-
+      GoRoute(path: '/profile', builder: (context, state) => ProfileScreen()),
       GoRoute(
         path: '/bussiness/ava/:id',
         builder: (context, state) => BussinessAvailabilityScreen(
@@ -46,6 +58,10 @@ final appRouterProvider = Provider((ref) {
       final authStatus = goRouterNotifier.authStatus;
       if (isGoingTo == '/splash' && authStatus == AuthStatus.checking) {
         return null;
+      }
+      if (isGoingTo == '/transition' &&
+          authStatus == AuthStatus.notAuthenticated) {
+        return '/transition';
       }
       if (authStatus == AuthStatus.notAuthenticated) {
         if (isGoingTo == '/login' || isGoingTo == '/register') return null;

@@ -1,6 +1,8 @@
 
 {
     "login": "Connexion",
+    "welcomeLoginMessage":"Bon retour parmi nous, tu nous as manqué",
+    "welcomeRegisterMessage":"Un petit pas pour commencer",
     "email":"E-mail",
     "password":"Mot de passe",
     "have.account":"Vous n'avez pas encore de compte?",
@@ -17,6 +19,8 @@
     "clickToSetAppointment":"Appuyez pour fixer un rendez-vous",
     "notAvailable":"Non disponible",
     "sentAppointmentRequest":"Demande de rendez-vous envoyée",
+    "selectService":"Veuillez sélectionner le service que vous souhaitez demander.",
+    "serviceHint":"Choisissez un service...",
     "mustSelectAService":"Vous devez sélectionner un service",
     "cancel":"Annuler",
     "appointmentRequestSucceed":"Demande de rendez-vous acceptée",
@@ -36,6 +40,10 @@
     "ensureCancelation":"Êtes-vous sûr de vouloir annuler ce rendez-vous ?",
     "busCardServices":"Services: ",
     "languageTitle":"Langue",
+    "profile":"Profil",
+    "policy":"Politique de confidentialité",
+    "tellFriend":"En parler à un ami",
+    "helpFeedback":"Aide et commentaires",
     "daysLabelList":{
         "1":"L",
         "2":"M",
@@ -44,5 +52,18 @@
         "5":"V",
         "6":"S",
         "7":"D"
-    }
+    },
+    "requiredSpaceError":"Ce champ est obligatoire",
+    "formatNameError":"Format non valide.",
+    "lengthPasswordError":"Le mot de passe doit comporter au moins 6 caractères.",
+    "numbersAndLettersError":"Votre mot de passe doit contenir des lettres, des chiffres et au moins une lettre majuscule..",
+    "formatEmailError":"Format d'adresse e-mail non valide.",
+    "confirmPasswordError":"Les mots de passe ne correspondent pas.",
+    "waitingList01":"Préparez-vous à vivre cette expérience...",
+    "waitingList02":"Organiser vos informations...",
+    "waitingList03":"Préparer votre matériel...",
+    "waitingList04":"Aménager votre espace...",
+    "waitingList05":"Organiser vos informations...",
+    "waitingList06":"Créer votre profil...",
+    "waitingList07":"On est presque prêts..."
 }

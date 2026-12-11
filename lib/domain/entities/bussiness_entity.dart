@@ -8,7 +8,7 @@ class Bussiness {
   final String name;
   final String description;
   final String address;
-  final String linkGPS;
+  final Compass compassGPS;
   final List<Position> positions;
   final List<Product> products;
   final int defaultAppointmentTime;
@@ -22,7 +22,7 @@ class Bussiness {
     required this.name,
     required this.description,
     required this.address,
-    required this.linkGPS,
+    required this.compassGPS,
     required this.positions,
     required this.products,
     required this.defaultAppointmentTime,

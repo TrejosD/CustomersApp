@@ -1,6 +1,8 @@
 
 {
     "login": "Accedi",
+    "welcomeLoginMessage":"Bentornato, ci sei mancato",
+    "welcomeRegisterMessage":"Un piccolo passo per iniziare",
     "email":"E-mail",
     "password":"Password",
     "have.account":"Non hai un account?",
@@ -17,6 +19,8 @@
     "clickToSetAppointment":"Tocca per fissare un appuntamento",
     "notAvailable":"Non disponibile",
     "sentAppointmentRequest":"Richiesta di appuntamento inviata",
+    "selectService":"Seleziona il servizio che desideri richiedere.",
+    "serviceHint":"Scegli un servizio...",
     "mustSelectAService":"È necessario selezionare un servizio",
     "cancel":"Annulla",
     "appointmentRequestSucceed":"Richiesta di appuntamento accettata",
@@ -36,6 +40,10 @@
     "ensureCancelation":"Sei sicuro di voler annullare questo appuntamento?",
     "busCardServices":"Servizi: ",
     "languageTitle":"Lingua",
+    "profile":"Profilo",
+    "policy":"Informativa sulla privacy",
+    "tellFriend":"Dillo a un amico",
+    "helpFeedback":"Assistenza e feedback",
     "daysLabelList":{
         "1":"L",
         "2":"M",
@@ -44,5 +52,18 @@
         "5":"V",
         "6":"S",
         "7":"D"
-    }
+    },
+    "requiredSpaceError":"Questo campo è obbligatorio",
+    "formatNameError":"Formato non valido.",
+    "lengthPasswordError":"La password deve contenere almeno 6 caratteri.",
+    "numbersAndLettersError":"La password deve contenere lettere, numeri e almeno una lettera maiuscola.",
+    "formatEmailError":"Formato e-mail non valido.",
+    "confirmPasswordError":"Le password non corrispondono.",
+    "waitingList01":"Prepararsi all'esperienza...",
+    "waitingList02":"Organizzare le proprie informazioni...",
+    "waitingList03":"Preparare gli strumenti...",
+    "waitingList04":"Allestimento del tuo spazio...",
+    "waitingList05":"Organizzare le proprie informazioni...",
+    "waitingList06":"Come creare il tuo profilo...",
+    "waitingList07":"Siamo quasi pronti..."
 }

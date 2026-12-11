@@ -32,9 +32,9 @@ class AuthNotifier extends StateNotifier<AuthState> {
       final user = await authRepository.login(email, password);
       _setLoggedUser(user);
     } on CustomError catch (e) {
-      _logOut(e.errorMessage);
+      logOut(e.errorMessage);
     } catch (e) {
-      _logOut('Error no controlado');
+      logOut('Error no controlado');
     }
   }
 
@@ -47,20 +47,20 @@ class AuthNotifier extends StateNotifier<AuthState> {
       final user = await authRepository.register(email, fullName, password);
       _setLoggedUser(user);
     } on CustomError catch (e) {
-      _logOut(e.errorMessage);
+      logOut(e.errorMessage);
     } catch (e) {
-      _logOut('Error no controlado');
+      logOut('Error no controlado');
     }
   }
 
   void checkAuthStatus() async {
     final token = await keyValueStorageService.getKeyValue<String>('token');
-    if (token == null) return _logOut();
+    if (token == null) return logOut();
     try {
       final user = await authRepository.checkAuthStatus(token);
       _setLoggedUser(user);
     } catch (e) {
-      _logOut();
+      logOut();
     }
   }
 
@@ -76,7 +76,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     );
   }
 
-  Future<void> _logOut([String? errorMessage]) async {
+  Future<void> logOut([String? errorMessage]) async {
     await keyValueStorageService.removeKey('token');
     state = state.copyWith(
       authStatus: AuthStatus.notAuthenticated,

@@ -3,6 +3,7 @@ import 'package:clientes_app/presentation/providers/shedule_days_map_provider.da
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:map_launcher/map_launcher.dart';
 
 class BussinessCard extends ConsumerWidget {
   final Bussiness buss;
@@ -25,7 +26,7 @@ class BussinessCard extends ConsumerWidget {
       final list = getDaysLabel(scheduleDays);
       if (list.isEmpty) return '';
       if (list.length == 1) return list.first;
-      return '${list.first}-${list.last}';
+      return '${list.first} - ${list.last}';
     }
 
     return Card(
@@ -36,24 +37,48 @@ class BussinessCard extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(vertical: 1),
         child: Row(
           children: [
-            Container(
-              height: 124,
-              width: 140,
-              decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 136, 149, 152),
-                borderRadius: BorderRadius.circular(8),
-                border: BoxBorder.all(),
-              ),
-              padding: EdgeInsets.all(12),
-              child: Center(
-                child: Text(
-                  buss.name,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
+            Stack(
+              children: [
+                Container(
+                  height: 126,
+                  width: 140,
+                  decoration: BoxDecoration(
+                    color: Colors.black,
+                    borderRadius: BorderRadius.circular(8),
+                    border: BoxBorder.all(),
+                  ),
+                  padding: EdgeInsets.all(12),
+                ),
+                Positioned(
+                  top: 30,
+                  right: 12,
+                  child: Text(
+                    buss.name,
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      fontSize: 20,
+                    ),
                   ),
                 ),
-              ),
+                Positioned(
+                  bottom: -4,
+                  right: -4,
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(foregroundColor: Colors.white),
+                    onPressed: () async {
+                      await MapLauncher.directions(
+                        .coords(
+                          buss.compassGPS.coordinates[1],
+                          buss.compassGPS.coordinates[0],
+                        ),
+                      ).show();
+                    },
+                    label: Text('Como llegar?'),
+                    icon: Icon(Icons.fork_left_sharp, size: 20),
+                  ),
+                ),
+              ],
             ),
             Spacer(),
             Column(
@@ -71,7 +96,7 @@ class BussinessCard extends ConsumerWidget {
                     ),
                     SizedBox(width: 12),
                     Text(
-                      '${buss.schedule.startYourney.toString()} : am - ${buss.schedule.endYourney.toString()} : pm',
+                      '${buss.schedule.startYourney} am - ${buss.schedule.endYourney} pm',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -99,15 +124,10 @@ class BussinessCard extends ConsumerWidget {
                 Text(buss.address),
                 Row(
                   children: [
-                    buss.starsRate == 5.0
-                        ? Icon(
-                            Icons.star_outline,
-                            color: Colors.yellow.shade800,
-                          )
-                        : Icon(
-                            Icons.star_half_outlined,
-                            color: Colors.yellow.shade800,
-                          ),
+                    Icon(
+                      Icons.star_half_outlined,
+                      color: Colors.yellow.shade800,
+                    ),
                     Text(buss.starsRate.toString()),
                   ],
                 ),

@@ -12,7 +12,83 @@ class UserAppointmentCard extends ConsumerWidget {
   final Appointment app;
   const UserAppointmentCard({super.key, required this.app});
 
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colorSchema = Theme.of(context).colorScheme;
+    final TextStyle style = TextStyle(
+      color: Colors.white,
+      fontWeight: FontWeight.bold,
+    );
+
+    final buss = ref
+        .read(bussinessRepositoryProvider)
+        .getBussinessByID(app.bussinessID!);
+    return FutureBuilder(
+      future: buss,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return SizedBox();
+        }
+        if (snapshot.hasData && snapshot.data != null) {
+          final bussiness = snapshot.data!;
+          final products = bussiness.products;
+          final product = products.firstWhere(
+            (prdtc) => prdtc.id.toString() == app.productID,
+          );
+          return Card(
+            color: colorSchema.primary,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(bussiness.name, style: style.copyWith(fontSize: 20)),
+                      Spacer(),
+                      IconButton(
+                        onPressed: () {
+                          showConfirmationAlert(context, ref);
+                        },
+                        icon: Icon(
+                          Icons.delete_forever_outlined,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    HumanFormats.dateHumanFormat(
+                      app.startTime.toString(),
+                      context,
+                    ),
+                    style: style.copyWith(fontSize: 11),
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        HumanFormats.timeHumanFormat(app.startTime.toString()),
+                        style: style,
+                      ),
+                      SizedBox(width: 6),
+                      Text('--', style: style),
+                      SizedBox(width: 4),
+                      Text(product.name, style: style),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+        } else {
+          return SizedBox();
+        }
+      },
+    );
+  }
+
   void showConfirmationAlert(BuildContext ctxt, WidgetRef ref) {
+    final colorSchema = Theme.of(ctxt).colorScheme;
     showDialog(
       context: ctxt,
       builder: (context) {
@@ -38,7 +114,11 @@ class UserAppointmentCard extends ConsumerWidget {
               onPressed: () => context.pop(),
               child: Text('cancel'.tr()),
             ),
-            IconButton.filledTonal(
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: colorSchema.primary,
+                foregroundColor: Colors.white,
+              ),
               onPressed: () async {
                 await ref
                     .read(appointmentRepositoryProvider)
@@ -46,76 +126,10 @@ class UserAppointmentCard extends ConsumerWidget {
                 ref.invalidate(currentUserAppointmentProvider);
                 context.pop();
               },
-              icon: Text('accept'.tr(), style: TextStyle(color: Colors.green)),
+              child: Text('accept'.tr()),
             ),
           ],
         );
-      },
-    );
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final TextStyle style = TextStyle(
-      color: Colors.white,
-      fontWeight: FontWeight.bold,
-    );
-    final buss = ref
-        .read(bussinessRepositoryProvider)
-        .getBussinessByID(app.bussinessID!);
-    return FutureBuilder(
-      future: buss,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return SizedBox();
-        }
-        if (snapshot.hasData && snapshot.data != null) {
-          final bussiness = snapshot.data!;
-          final products = bussiness.products;
-          final product = products.firstWhere(
-            (prdtc) => prdtc.id.toString() == app.productID,
-          );
-          return Card(
-            color: Colors.black,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(bussiness.name, style: style),
-                      Spacer(),
-                      IconButton(
-                        onPressed: () {
-                          showConfirmationAlert(context, ref);
-                        },
-                        icon: Icon(
-                          Icons.delete_forever_outlined,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Text(
-                        HumanFormats.timeHumanFormat(app.startTime.toString()),
-                        style: style,
-                      ),
-                      SizedBox(width: 6),
-                      Text('--', style: style),
-                      SizedBox(width: 4),
-                      Text(product.name, style: style),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          );
-        } else {
-          return SizedBox();
-        }
       },
     );
   }

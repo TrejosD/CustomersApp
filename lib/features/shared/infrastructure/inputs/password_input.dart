@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:formz/formz.dart';
 
 // Define input validation errors
@@ -18,10 +19,10 @@ class Password extends FormzInput<String, PasswordError> {
   String? get errorMessage {
     if (isValid || isPure) return null;
 
-    if (displayError == PasswordError.empty) return 'El campo es requerido';
-    if (displayError == PasswordError.length) return 'Mínimo 6 caracteres';
+    if (displayError == PasswordError.empty) return 'requiredSpaceError'.tr();
+    if (displayError == PasswordError.length) return 'lengthPasswordError'.tr();
     if (displayError == PasswordError.format) {
-      return 'Debe de tener Mayúscula, letras y un número';
+      return 'numbersAndLettersError'.tr();
     }
 
     return null;
