@@ -16,11 +16,11 @@
     "loginHere":"Hier anmelden",
     "searchNameDescription":"Nach Name oder Beschreibung suchen",
     "date":"Datum: ",
-    "clickToSetAppointment":"Tippen Sie hier, um einen Termin festzulegen",
+    "clickToSetAppointment":"Termin festlegen",
     "notAvailable":"Nicht verfügbar",
     "sentAppointmentRequest":"Terminanfrage gesendet",
     "selectService":"Bitte wählen Sie die Dienstleistung aus, die Sie anfragen möchten.",
-    "serviceHint":"Wählen Sie einen Dienst aus...",
+    "serviceHint":"Service wählen...",
     "mustSelectAService":"Es muss ein Dienst ausgewählt werden",
     "cancel":"Abbrechen",
     "appointmentRequestSucceed":"Terminanfrage erfolgreich",
@@ -34,6 +34,7 @@
     "errorTitle":"Ein Fehler",
     "unexpectedErrorMessage":"Unerwarteter Fehler",
     "accept":"Akzeptieren",
+    "submit":"Absenden",
     "understandMessage":"Zustimmen",
     "everythingOk":"Alles in Ordnung!",
     "cancelAppointment":"Terminabsage",
@@ -65,6 +66,14 @@
     "waitingList04":"So richten Sie Ihren Raum ein...",
     "waitingList05":"So organisieren Sie Ihre Informationen...",
     "waitingList06":"Erstellen Ihres Profils...",
-    "waitingList07":"Wir sind fast fertig..."
-
+    "waitingList07":"Wir sind fast fertig...",
+    "rateTitle":"Wie würden Sie Ihren Einkauf in unserem Geschäft bewerten?",
+    "rateSubTitle":"Ihr Service: {}",
+    "rateTellMore":"Hinterlassen Sie uns einen Kommentar:",
+    "rateAddToFav":"Möchtest du uns zu deinen Favoriten hinzufügen?",
+    "rateList01":"Sehr schlecht",
+    "rateList02":"Schlecht",
+    "rateList03":"Regulär",
+    "rateList04":"Gut",
+    "rateList05":"Hervorragender Service!"
 }

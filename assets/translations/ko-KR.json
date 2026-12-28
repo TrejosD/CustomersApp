@@ -34,6 +34,7 @@
     "errorTitle":"오류 발생",
     "unexpectedErrorMessage":"예기치 않은 오류",
     "accept":"수락",
+    "submit":"제출",
     "understandMessage":"동의합니다",
     "everythingOk":"다 괜찮아요!",
     "cancelAppointment":"예약 취소",
@@ -65,5 +66,14 @@
     "waitingList04":"공간 꾸미기...",
     "waitingList05":"정보 정리하기...",
     "waitingList06":"프로필 만들기...",
-    "waitingList07":"이제 거의 다 준비됐어요..."
+    "waitingList07":"이제 거의 다 준비됐어요...",
+    "rateTitle":"저희 업체에서의 경험을 어떻게 평가하시겠습니까?",
+    "rateSubTitle":"이용하신 서비스: {}",
+    "rateTellMore":"댓글을 남겨주세요:",
+    "rateAddToFav":"저희를 즐겨찾기에 추가해 주시겠어요?",
+    "rateList01":"정말 안 좋아요",
+    "rateList02":"나쁨",
+    "rateList03":"일반",
+    "rateList04":"아주 좋아요",
+    "rateList05":"훌륭한 서비스입니다!"
 }

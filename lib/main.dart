@@ -1,6 +1,8 @@
+import 'package:clientes_app/config/local_notifications/local_notifications.dart';
 import 'package:clientes_app/config/router/app_router.dart';
 import 'package:clientes_app/config/tools/human_formats.dart';
 import 'package:clientes_app/domain/entities/cancelation.dart';
+import 'package:clientes_app/domain/entities/service_rate.dart';
 import 'package:clientes_app/features/shared/infrastructure/services/key_value_storage_service_impl.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -13,6 +15,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   await Firebase.initializeApp();
+  LocalNotifications.initializeTimeZone();
   await KeyValueStorageServiceImpl.getSharedPreferences();
   HumanFormats.initLocale();
   final prefs = KeyValueStorageServiceImpl();
@@ -123,15 +126,18 @@ class _HandleNotificationsInteractions
           time: message.data['time'],
         ),
       );
-      // context.pushReplacement(
-      //   '/cancelation',
-      //   extra: Cancelation(
-      //     busName: message.data['busName'],
-      //     info: message.data['info'],
-      //     service: message.data['service'],
-      //     time: message.data['time'],
-      //   ),
-      // );
+    }
+    //todo revisar si puedo enviar el data completo, o debo crear un objeto como en la cancelacion
+    if (message.data['type'] == 'rate_service') {
+      widget.appRouter.go(
+        '/rate',
+        extra: ServiceRate(
+          appointmentId: message.data['appointmentId'],
+          bussId: message.data['busId'],
+          bussName: message.data['busName'],
+          serviceName: message.data['serviceName'],
+        ),
+      );
     }
     //* aca llamo al metodo handleRemoteMessage
     //todo aca si puedo hacer la navegacion con GO_Router

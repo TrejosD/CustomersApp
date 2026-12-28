@@ -34,6 +34,7 @@
     "errorTitle":"Un errore",
     "unexpectedErrorMessage":"Errore imprevisto",
     "accept":"Accetta",
+    "submit":"Invia",
     "understandMessage":"D'accordo",
     "everythingOk":"Tutto a posto!",
     "cancelAppointment":"Annullamento di un appuntamento",
@@ -65,5 +66,14 @@
     "waitingList04":"Allestimento del tuo spazio...",
     "waitingList05":"Organizzare le proprie informazioni...",
     "waitingList06":"Come creare il tuo profilo...",
-    "waitingList07":"Siamo quasi pronti..."
+    "waitingList07":"Siamo quasi pronti...",
+    "rateTitle":"Come valuteresti la tua esperienza presso la nostra azienda?",
+    "rateSubTitle":"Il tuo servizio: {}",
+    "rateTellMore":"Lasciaci un commento:",
+    "rateAddToFav":"Ci aggiungi ai tuoi preferiti?",
+    "rateList01":"Pessimo",
+    "rateList02":"Cattivo",
+    "rateList03":"Regolare",
+    "rateList04":"Molto bene",
+    "rateList05":"Servizio eccellente!"
 }

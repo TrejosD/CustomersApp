@@ -15,15 +15,14 @@ class HumanFormats {
     ).format(date);
   }
 
+  //metodo parsea el tiempo del servidor a uno humano visualmente.
   static String timeHumanFormat(String rawTime) {
-    DateTime date = DateTime.parse(rawTime);
-
+    DateTime date = DateTime.parse(rawTime).toLocal();
     return DateFormat('h:mm a').format(date);
   }
 
   static String getTextDay(String rawDate, BuildContext context) {
-    DateTime date = DateTime.parse(rawDate).toLocal();
-
+    DateTime date = DateTime.parse(rawDate).toUtc();
     String currectLocale = Localizations.localeOf(context).toString();
 
     String day = DateFormat('E', currectLocale).format(date);

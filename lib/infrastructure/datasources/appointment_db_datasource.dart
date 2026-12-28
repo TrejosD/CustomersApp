@@ -24,7 +24,6 @@ class AppointmentDbDatasource extends AppointmentDataSource {
     String slothID,
   ) async {
     // todo la respuesta la manejo aca
-    // response = Response ({"message":"Espacio para cita no disponible - check logs","error":"Bad Request","statusCode":400})
     final response = await dio.post(
       '/appointment/$id',
       data: {
@@ -64,6 +63,7 @@ class AppointmentDbDatasource extends AppointmentDataSource {
     final appointmentResponse = (response.data as List)
         .map((app) => AppointmentDb.fromJson(app))
         .toList();
+    print(appointmentResponse);
     final List<Appointment> appointments = appointmentResponse
         .map((app) => UserAppointmentMapper.appointmentDbToEntity(app))
         .toList();

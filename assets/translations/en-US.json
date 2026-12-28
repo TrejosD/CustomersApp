@@ -34,6 +34,7 @@
     "errorTitle":"Some Error",
     "unexpectedErrorMessage":"Unexpected Error",
     "accept":"Accept",
+    "submit":"Submit",
     "understandMessage":"Agree",
     "everythingOk":"Everything Ok!",
     "cancelAppointment":"Appointment Cancellation",
@@ -65,5 +66,15 @@
     "waitingList03":"Getting Your Tools Ready...",
     "waitingList07":"We're almost ready...",
     "waitingList04":"Setting Up Your Space...",
-    "waitingList05":"Organizing Your Information..."
+    "waitingList05":"Organizing Your Information...",
+    "rateTitle":"How would you rate your experience at our business?",
+    "rateSubTitle":"Your service: {}",
+    "rateTellMore":"Leave us a comment:",
+    "rateAddToFav":"Add us to your favorites list?",
+    "tapToRate":"Tap a star to rate it",
+    "rateList01":"Very bad",
+    "rateList02":"Bad",
+    "rateList03":"Regular",
+    "rateList04":"Very Well",
+    "rateList05":"Excellent Service!"
 }

@@ -157,14 +157,12 @@ class LoginFormNotifier extends StateNotifier<LoginFormState> {
     state = state.copyWith(isPosting: true);
     if (state.isPasswordMatched) {
       _touchEveryRegisterField();
-      if (state.isValid) {
-        appRouter.go('/transition');
-      }
       await registerUserCallBack(
         state.name.value,
         state.email.value,
         state.password.value,
       );
+      appRouter.go('/transition');
       state = state.copyWith(isPosting: false);
     }
     await Future.delayed(Duration(milliseconds: 280));

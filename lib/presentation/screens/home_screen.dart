@@ -3,17 +3,14 @@ import 'package:clientes_app/features/auth/presentations/providers/index.dart';
 import 'package:clientes_app/features/deviceInfo/device_data.dart';
 import 'package:clientes_app/features/notifications/notification_service.dart';
 import 'package:clientes_app/features/shared/infrastructure/services/key_value_storage_service_impl.dart';
-import 'package:clientes_app/presentation/providers/bussiness_list_provider.dart';
-import 'package:clientes_app/presentation/providers/current_user_appointment_provider.dart';
-import 'package:clientes_app/presentation/providers/logged_user_id_provider.dart';
-import 'package:clientes_app/presentation/widgets/bussiness_card.dart';
-import 'package:clientes_app/presentation/widgets/side_option_tile.dart';
-import 'package:clientes_app/presentation/widgets/user_appointment_card.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:restart_app/restart_app.dart';
+
+import '../providers/index.dart';
+import '../widgets/index.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -48,14 +45,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   final notificationService = NotificationService();
 
-  Future<void> initializeNotificationService(
-    String id,
-    String deviceId,
-    String platform,
-  ) async {
-    await notificationService.initializeAndGetToken(id, deviceId, platform);
-  }
-
   void clearBussinessSearch() {
     if (controller.text == '') {
       submitBussinessSearch('');
@@ -71,14 +60,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       bussinessListProvider(term),
     );
     final userState = ref.watch(userIdProvider);
-    final deviceState = ref.watch(deviceDataProvider);
-    if (userState.id.length > 1) {
-      initializeNotificationService(
-        userState.id,
-        deviceState.deviceId,
-        deviceState.platform,
-      );
-    }
+    ref.listen<String>(deviceDataProvider.select((state) => state.deviceId), (
+      prev,
+      next,
+    ) {
+      if (prev?.trim().isEmpty ?? true && next.trim().isNotEmpty) {
+        notificationService.initializeAndGetToken(
+          ref.read(userIdProvider).id,
+          next,
+          ref.read(deviceDataProvider).platform,
+        );
+      }
+    });
 
     final localeList = [
       {'value': 'auto', 'label': 'Auto'},

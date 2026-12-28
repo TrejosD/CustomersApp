@@ -34,6 +34,7 @@
     "errorTitle":"Occurrio un Error",
     "unexpectedErrorMessage":"Error inesperado",
     "accept":"Aceptar",
+    "submit":"Enviar",
     "understandMessage":"De acuerdo",
     "everythingOk":"Todo salio bien!",
     "cancelAppointment":"Cancelación de Cita",
@@ -65,6 +66,15 @@
     "waitingList04":"Organizando tu espacio...",
     "waitingList05":"Organizando tu información...",
     "waitingList06":"Iniciando tu perfil...",
-    "waitingList07":"Casi estamos listos..."
+    "waitingList07":"Casi estamos listos...",
+    "rateTitle":"¿Cómo valorarías tu experiencia en nuestro establecimiento?",
+    "rateSubTitle":"Tu servicio: {}",
+    "rateTellMore":"Déjanos un comentario:",
+    "rateAddToFav":"¿Nos añades a tu lista de favoritos?",
+    "rateList01":"Muy Malo",
+    "rateList02":"Malo",
+    "rateList03":"Regular",
+    "rateList04":"Muy Bueno",
+    "rateList05":"¡Un servicio excelente!"
 
 }

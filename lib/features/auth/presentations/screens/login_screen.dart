@@ -56,6 +56,7 @@ class _LoginForm extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loginForm = ref.watch(loginFormProvider);
+    //*aca tenemos un listener, que activa el snackbar cada vez que el errorMessage cambia.
     ref.listen(authProvider, (prev, next) {
       if (next.errorMessage.isEmpty) return;
       showSnackBar(context, next.errorMessage);

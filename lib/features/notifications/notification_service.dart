@@ -66,6 +66,24 @@ class NotificationService {
     }
   }
 
+  //*metodo sertear notificacion para evaluar servicio
+  void setNotificationRateBusiness(
+    String appointmentId,
+    String bussId,
+    String bussName,
+    String serviceName,
+    DateTime fechaHora,
+  ) {
+    localNotifications.setNotificationRateBusiness(
+      ++pushId,
+      appointmentId,
+      bussId,
+      bussName,
+      serviceName,
+      fechaHora,
+    );
+  }
+
   void onForegroundMessage() {
     _onMessageSubcription?.cancel();
     _onMessageSubcription = FirebaseMessaging.onMessage.listen(

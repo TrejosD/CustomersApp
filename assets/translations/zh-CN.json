@@ -34,6 +34,7 @@
     "errorTitle":"某些错误",
     "unexpectedErrorMessage":"意外错误",
     "accept":"接受",
+    "submit":"提交",
     "understandMessage":"同意",
     "everythingOk":"一切都好！",
     "cancelAppointment":"A预约取消",
@@ -65,5 +66,14 @@
     "waitingList04":"布置您的空间...",
     "waitingList05":"整理您的信息...",
     "waitingList06":"创建个人资料...",
-    "waitingList07":"我们差不多准备好了..."
+    "waitingList07":"我们差不多准备好了...",
+    "rateTitle":"您如何评价在我们这里的服务体验？",
+    "rateSubTitle":"您的服务： {}",
+    "rateTellMore":"请在下方留言：",
+    "rateAddToFav":"把我们加入收藏夹好吗？",
+    "rateList01":"非常糟糕",
+    "rateList02":"差",
+    "rateList03":"常规",
+    "rateList04":"很好",
+    "rateList05":"服务一流！"
 }

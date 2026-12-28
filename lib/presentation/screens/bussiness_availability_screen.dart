@@ -76,7 +76,7 @@ class _BussinessAvailabilityScreenState
                               ),
                               child: ListTile(
                                 leading: IconButton(
-                                  onPressed: () => context.pop(),
+                                  onPressed: () => context.go('/'),
                                   icon: Icon(
                                     Icons.arrow_back_ios,
                                     color: Colors.white,

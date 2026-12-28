@@ -16,25 +16,35 @@ class ShowAlertError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return AlertDialog(
       title: Row(
         children: [
-          const Icon(Icons.error_outline, color: Colors.red),
-          const SizedBox(width: 10),
-          Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
+          const Icon(Icons.error_outline, color: Colors.red, size: 28),
+          const Spacer(),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: size.width * 0.5),
+            child: Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
+          ),
         ],
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(message.tr()),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: size.width * 0.8),
+            child: Text(message.tr()),
+          ),
           const SizedBox(height: 8),
-          Text('pleaseSelectAnotherSpace'.tr()),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: size.width * 0.8),
+            child: Text('pleaseSelectAnotherSpace'.tr()),
+          ),
         ],
       ),
       actions: [
         TextButton(
-          onPressed: () => {context.go('/bussiness/ava/${buss.id}')},
+          onPressed: () => {context.push('/bussiness/ava/${buss.id}')},
           child: Text(
             'understandMessage'.tr(),
             style: TextStyle(color: Colors.red),

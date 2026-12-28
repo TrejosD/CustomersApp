@@ -2,6 +2,7 @@ import 'package:clientes_app/domain/entities/availability_entity.dart';
 import 'package:clientes_app/domain/entities/bussiness_entity.dart';
 import 'package:clientes_app/domain/entities/product.dart';
 import 'package:clientes_app/domain/entities/space_time_entity.dart';
+import 'package:clientes_app/features/notifications/notification_service.dart';
 import 'package:clientes_app/infrastructure/repositories/appointment_repository_impl.dart';
 import 'package:clientes_app/infrastructure/repositories/availability_repository_impl.dart';
 import 'package:clientes_app/presentation/widgets/show_alert_error.dart';
@@ -42,6 +43,7 @@ class _SetAppointmentDialogState extends ConsumerState<SetAppointmentDialog> {
   String productID = '';
   @override
   Widget build(BuildContext context) {
+    final NotificationService notification = NotificationService();
     final colorSchema = Theme.of(context).colorScheme;
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
@@ -148,7 +150,7 @@ class _SetAppointmentDialogState extends ConsumerState<SetAppointmentDialog> {
                       return;
                     }
                     try {
-                      await widget.appointmentRepo.setAppointment(
+                      final app = await widget.appointmentRepo.setAppointment(
                         widget.ava.id!,
                         widget.bussinessID,
                         widget.userID,
@@ -156,6 +158,14 @@ class _SetAppointmentDialogState extends ConsumerState<SetAppointmentDialog> {
                         widget.ava.dayDate!,
                         widget.avaSlots.startTime,
                         widget.avaSlots.id,
+                      );
+                      //todo necesito que drodown menu me entregue algo mas completo, como {id: '', name: ''}
+                      notification.setNotificationRateBusiness(
+                        app.first.id,
+                        widget.bussinessID,
+                        widget.bussiness.name,
+                        'service',
+                        widget.avaSlots.startTime,
                       );
                       if (mounted) {
                         Navigator.of(context).pop();

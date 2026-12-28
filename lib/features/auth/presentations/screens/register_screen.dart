@@ -125,9 +125,6 @@ class _RegisterForm extends ConsumerWidget {
                 loginForm.isPosting
                     ? null
                     : ref.read(loginFormProvider.notifier).onRegisterSubmit();
-                if (loginForm.isValid) {
-                  context.go('/transition');
-                }
               },
             ),
           ),

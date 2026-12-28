@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
@@ -17,30 +19,6 @@ class LocalNotifications {
   String? selectedNotificationPayload;
 
   static Future<void> initializeLocalNotifications() async {
-    void notificationTapBackground(NotificationResponse notificationResponse) {
-      if (notificationResponse.notificationResponseType ==
-          NotificationResponseType.notificationDismissed) {
-        // ignore: avoid_print
-        print(
-          'notification(${notificationResponse.id}) dismissed on background isolate'
-          ' with payload: ${notificationResponse.payload}',
-        );
-        return;
-      }
-      // ignore: avoid_print
-      print(
-        'notification(${notificationResponse.id}) action tapped: '
-        '${notificationResponse.actionId} with'
-        ' payload: ${notificationResponse.payload}',
-      );
-      if (notificationResponse.input?.isNotEmpty ?? false) {
-        // ignore: avoid_print
-        print(
-          'notification action tapped with input: ${notificationResponse.input}',
-        );
-      }
-    }
-
     final List<DarwinNotificationCategory>
     darwinNotificationCategories = <DarwinNotificationCategory>[
       DarwinNotificationCategory(
@@ -100,6 +78,11 @@ class LocalNotifications {
     const initializationSettingsAndroid = AndroidInitializationSettings(
       'app_icon',
     );
+    await flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestNotificationsPermission();
     final initializationSettingsIOS = IOSInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
@@ -115,8 +98,33 @@ class LocalNotifications {
     await flutterLocalNotificationsPlugin.initialize(
       settings: initializationSettings,
       onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
-      // onDidReceiveNotificationResponse: onDidReceiveNotificationResponse,
     );
+  }
+
+  static void notificationTapBackground(
+    NotificationResponse notificationResponse,
+  ) {
+    if (notificationResponse.notificationResponseType ==
+        NotificationResponseType.notificationDismissed) {
+      // ignore: avoid_print
+      print(
+        'notification(${notificationResponse.id}) dismissed on background isolate'
+        ' with payload: ${notificationResponse.payload}',
+      );
+      return;
+    }
+    // ignore: avoid_print
+    print(
+      'notification(${notificationResponse.id}) action tapped: '
+      '${notificationResponse.actionId} with'
+      ' payload: ${notificationResponse.payload}',
+    );
+    if (notificationResponse.input?.isNotEmpty ?? false) {
+      // ignore: avoid_print
+      print(
+        'notification action tapped with input: ${notificationResponse.input}',
+      );
+    }
   }
 
   //metodo para darle funcionalidad al dar click a la notificacion.
@@ -138,6 +146,53 @@ class LocalNotifications {
   Future<void> cancelNotification() async {
     final flutterNotificationPluggin = FlutterLocalNotificationsPlugin();
     await flutterNotificationPluggin.cancelAll();
+  }
+
+  Future<void> setNotificationRateBusiness(
+    int id,
+    String appointmentId,
+    String bussId,
+    String bussName,
+    String serviceName,
+    DateTime fechaHora,
+  ) async {
+    final localAppointment = tz.TZDateTime(
+      tz.local,
+      fechaHora.year,
+      fechaHora.month,
+      fechaHora.day,
+      fechaHora.hour,
+      fechaHora.minute,
+    );
+    final FlutterLocalNotificationsPlugin notificationPlugin =
+        FlutterLocalNotificationsPlugin();
+    final notificationDate = localAppointment.add(const Duration(minutes: 5));
+    //*aca se esta saliendo sin continuar al payload, y el set de la notificacion
+    if (notificationDate.isBefore(tz.TZDateTime.now(tz.local))) return;
+    final payload = jsonEncode({
+      'action': 'rate_service',
+      'appointmentId': appointmentId,
+      'businessId': bussId,
+      'businessName': bussName,
+      'serviceName': serviceName,
+    });
+    await notificationPlugin.zonedSchedule(
+      id: id,
+      title: '¿Qué tal estuvo tu cita en $bussName?',
+      body: 'Toca aquí para calificar el servicio recibido.',
+      scheduledDate: notificationDate,
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'rating_channel',
+          'service_rate',
+          importance: Importance.defaultImportance,
+          priority: Priority.high,
+        ),
+        iOS: DarwinNotificationDetails(),
+      ),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      payload: payload,
+    );
   }
 
   // metodo para mostrar las local notification

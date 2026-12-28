@@ -1,3 +1,4 @@
+import 'package:clientes_app/config/tools/human_formats.dart';
 import 'package:clientes_app/domain/entities/bussiness_entity.dart';
 import 'package:clientes_app/presentation/providers/shedule_days_map_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -11,6 +12,7 @@ class BussinessCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final size = MediaQuery.of(context).size;
     List<String> getDaysLabel(List<int> scheduleDays) {
       final dayConfig = ref.read(scheduleDaysMapProvider);
       final List<String> dayList = [];
@@ -50,14 +52,18 @@ class BussinessCard extends ConsumerWidget {
                   padding: EdgeInsets.all(12),
                 ),
                 Positioned(
-                  top: 30,
-                  right: 12,
-                  child: Text(
-                    buss.name,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      fontSize: 20,
+                  top: 20,
+                  left: 20,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 114),
+                    child: Text(
+                      textWidthBasis: TextWidthBasis.values[1],
+                      buss.name,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        fontSize: 20,
+                      ),
                     ),
                   ),
                 ),
@@ -95,8 +101,9 @@ class BussinessCard extends ConsumerWidget {
                       ),
                     ),
                     SizedBox(width: 12),
+                    //*pasar por human formats
                     Text(
-                      '${buss.schedule.startYourney} am - ${buss.schedule.endYourney} pm',
+                      '${HumanFormats.timeHumanFormat(buss.schedule.startYourney)} - ${HumanFormats.timeHumanFormat(buss.schedule.endYourney)}',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -107,9 +114,10 @@ class BussinessCard extends ConsumerWidget {
                 Text('busCardServices'.tr()),
                 SizedBox(
                   height: 20,
+                  width: size.width * 0.52,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    physics: NeverScrollableScrollPhysics(),
+                    physics: ScrollPhysics(),
                     shrinkWrap: true,
                     itemCount: buss.products.length,
                     itemBuilder: (context, index) {

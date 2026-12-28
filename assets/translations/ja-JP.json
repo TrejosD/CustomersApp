@@ -34,6 +34,7 @@
     "errorTitle":"何らかのエラー",
     "unexpectedErrorMessage":"予期せぬエラー",
     "accept":"「承諾」",
+    "submit":"送信",
     "understandMessage":"同意する",
     "everythingOk":"すべて大丈夫！",
     "cancelAppointment":"予約のキャンセル",
@@ -65,5 +66,14 @@
     "waitingList04":"作業スペースの整え方...",
     "waitingList05":"情報の整理...",
     "waitingList06":"プロフィールを作成する...",
-    "waitingList07":"もうすぐ準備が整います..."
+    "waitingList07":"もうすぐ準備が整います...",
+    "rateTitle":"当店でのご体験について、どのように評価されますか？",
+    "rateSubTitle":"ご利用のサービス： {}",
+    "rateTellMore":"コメントをお寄せください：",
+    "rateAddToFav":"私たちをお気に入りリストに登録しませんか？",
+    "rateList01":"とても悪い",
+    "rateList02":"悪い",
+    "rateList03":"通常",
+    "rateList04":"とてもいいですね",
+    "rateList05":"素晴らしいサービス！"
 }

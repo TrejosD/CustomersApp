@@ -35,6 +35,7 @@ class UserAppointmentCard extends ConsumerWidget {
           final product = products.firstWhere(
             (prdtc) => prdtc.id.toString() == app.productID,
           );
+          print(app.startTime);
           return Card(
             color: colorSchema.primary,
             child: Padding(
@@ -44,7 +45,13 @@ class UserAppointmentCard extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      Text(bussiness.name, style: style.copyWith(fontSize: 20)),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: 150),
+                        child: Text(
+                          bussiness.name,
+                          style: style.copyWith(fontSize: 20),
+                        ),
+                      ),
                       Spacer(),
                       IconButton(
                         onPressed: () {
@@ -55,6 +62,7 @@ class UserAppointmentCard extends ConsumerWidget {
                           color: Colors.white,
                         ),
                       ),
+                      SizedBox(width: 4),
                     ],
                   ),
                   Text(
